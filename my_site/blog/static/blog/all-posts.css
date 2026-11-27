@@ -1,9 +1,9 @@
 body {
-  background-color: #9ca6ce;
+  background-color: var(--bg);
 }
 
 #main-navigation {
-  background-color: #390281;
+  background-color: var(--accent);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
 }
 
@@ -16,9 +16,81 @@ body {
 #all-posts h2 {
   text-align: center;
   font-size: 2rem;
-  color: #2e2e2e;
+  color: var(--text);
   margin: 3rem 0;
   text-decoration: none;
+}
+
+.post-filters {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0 auto 2rem;
+}
+
+.post-filters input,
+.post-filters select,
+.post-filters button {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #5b6277;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.post-filters input {
+  min-width: min(18rem, 100%);
+}
+
+.post-filters button {
+  background-color: var(--accent);
+  color: white;
+  cursor: pointer;
+}
+
+.post-filters button:hover,
+.post-filters button:active {
+  background-color: var(--accent-hover);
+}
+
+.post-filters a {
+  color: var(--accent);
+}
+
+.no-posts {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--muted);
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 2rem 0;
+}
+
+.pagination a,
+.pagination span {
+  display: inline-flex;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.pagination [aria-current="page"] {
+  background-color: var(--accent);
+  color: white;
 }
 
 ul {

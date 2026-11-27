@@ -2,9 +2,9 @@ from django.shortcuts import render, get_object_or_404
 from django.views.generic import ListView, DetailView, View
 from django.http import HttpResponseRedirect
 from django.urls import reverse
+from django.db.models import Q
 
-
-from .models import Post
+from .models import Post, Tag
 from .forms import CommentForm
 
 
@@ -31,6 +31,34 @@ class AllPostsView(ListView):
     model = Post
     ordering = ["-date"]
     context_object_name = "all_posts"
+    paginate_by = 6
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        self.search_query = self.request.GET.get("q", "").strip()
+        self.selected_tag = self.request.GET.get("tag", "").strip()
+
+        if self.search_query:
+            queryset = queryset.filter(
+                Q(title__icontains=self.search_query)
+                | Q(excerpt__icontains=self.search_query)
+                | Q(content__icontains=self.search_query)
+            )
+
+        if self.selected_tag:
+            queryset = queryset.filter(tags__caption=self.selected_tag)
+
+        return queryset.distinct()
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["search_query"] = getattr(self, "search_query", "")
+        context["selected_tag"] = getattr(self, "selected_tag", "")
+        context["all_tags"] = Tag.objects.order_by("caption")
+        query_params = self.request.GET.copy()
+        query_params.pop("page", None)
+        context["pagination_query"] = query_params.urlencode()
+        return context
 
 
 

@@ -15,12 +15,60 @@ All My Posts
     <section id="all-posts">
         <h2> My Collected Posts </h2>
 
+        <form class="post-filters" method="get" action="{% url 'posts-page' %}">
+            <label for="post-search">Search posts</label>
+            <input
+                type="search"
+                id="post-search"
+                name="q"
+                value="{{ search_query }}"
+                placeholder="Search titles and content"
+            >
+
+            <label for="post-tag">Filter by tag</label>
+            <select id="post-tag" name="tag">
+                <option value="">All tags</option>
+                {% for tag in all_tags %}
+                    <option value="{{ tag.caption }}" {% if selected_tag == tag.caption %}selected{% endif %}>
+                        {{ tag.caption }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Search</button>
+            {% if search_query or selected_tag %}
+                <a href="{% url 'posts-page' %}">Clear filters</a>
+            {% endif %}
+        </form>
+
         <ul>
             {% for post in all_posts %}
             {% include "includes/post.html" %}
+            {% empty %}
+            <li class="no-posts">No posts match your search. Try different keywords or a different tag.</li>
             {% endfor %}
            
         </ul>
+
+        {% if is_paginated %}
+            <nav class="pagination" aria-label="Post pages">
+                {% if page_obj.has_previous %}
+                    <a href="?{% if pagination_query %}{{ pagination_query }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">Previous</a>
+                {% endif %}
+
+                {% for page_number in paginator.page_range %}
+                    {% if page_number == page_obj.number %}
+                        <span aria-current="page">{{ page_number }}</span>
+                    {% else %}
+                        <a href="?{% if pagination_query %}{{ pagination_query }}&amp;{% endif %}page={{ page_number }}">{{ page_number }}</a>
+                    {% endif %}
+                {% endfor %}
+
+                {% if page_obj.has_next %}
+                    <a href="?{% if pagination_query %}{{ pagination_query }}&amp;{% endif %}page={{ page_obj.next_page_number }}">Next</a>
+                {% endif %}
+            </nav>
+        {% endif %}
     </section>
      
 {% endblock %}

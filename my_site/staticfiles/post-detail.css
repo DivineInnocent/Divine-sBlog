@@ -3,7 +3,7 @@ body {
 }
 
 #main-navigation {
-  background-color: #390281;
+  background-color: #420d19;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
 }
 
@@ -81,7 +81,7 @@ body {
 #read-later button:hover,
 #read-later button:active {
   background-color: white;
-  color: #390281;
+  color: #53101d;
 }
 
 
@@ -116,8 +116,8 @@ main {
 
 #comment-form button:hover,
 #comment-form button:active {
-  background-color: #4f0ba7;
-  border-color: #4f0ba7;
+  background-color: #5c1819;
+  border-color: #570c0f;
 }
  
 #comment-form {

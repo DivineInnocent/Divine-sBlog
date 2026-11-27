@@ -1,9 +1,9 @@
 body {
-  background-color: #e7e7e7;
+  background-color: var(--bg);
 }
 
 #main-navigation {
-  background-color: #390281;
+  background-color: var(--accent);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
 }
 
@@ -20,7 +20,7 @@ body {
   width: 90%;
   max-width: 50rem;
   border-radius: 6px;
-  background-color: #5e1cc1;
+  background-color: var(--accent);
   position: relative;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
   height: 25rem;
@@ -81,13 +81,13 @@ body {
 #read-later button:hover,
 #read-later button:active {
   background-color: white;
-  color: #390281;
+  color: var(--accent);
 }
 
 
 main {
-  width: 60%;
-  max-width: 30rem;
+  width: 80%;
+  max-width: 40rem;
   margin: 3rem auto;
   background-color: white;
   padding: 2rem;
@@ -99,16 +99,16 @@ main {
 
 .tag {
   background-color: white;
-  color:#5706c0;
+  color: var(--accent);
   border-radius: 8px;
 }
 
 
 #comment-form button {
   font: inherit;
-  background-color: #390281;
+  background-color: var(--accent);
   color: white;
-  border: 1px solid #390281;
+  border: 1px solid var(--accent);
   padding: 0.5rem 1.5rem;
   border-radius: 6px;
 } 
@@ -116,8 +116,8 @@ main {
 
 #comment-form button:hover,
 #comment-form button:active {
-  background-color: #4f0ba7;
-  border-color: #4f0ba7;
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
  
 #comment-form {

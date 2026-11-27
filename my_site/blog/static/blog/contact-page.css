@@ -4,7 +4,7 @@
 
 
 .contact-section {
-  background: linear-gradient(to right, #8fabc6, #8fabc6);
+  background: var(--accent-soft);
   padding: 60px 20px;
   text-align: center;
 }
@@ -16,13 +16,13 @@
 
 .contact-section h2 {
   font-size: 2.5em;
-  color: #2c3e50;
+  color: var(--text);
   margin-bottom: 20px;
 }
 
 .contact-section p {
   font-size: 1.1em;
-  color: #555;
+  color: var(--muted);
   margin-bottom: 30px;
 }
 
@@ -42,17 +42,17 @@
 
 .contact-list i {
   font-size: 1.2em;
-  color: #0077b5;
+  color: var(--accent);
 }
 
 .contact-list a {
-  color: #0077b5;
+  color: var(--accent);
   text-decoration: none;
   transition: color 0.3s ease;
 }
 
 .contact-list a:hover {
-  color: #005582;
+  color: var(--accent-hover);
   text-decoration: underline;
 }
 
